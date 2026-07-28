@@ -1,0 +1,653 @@
+Create a polished, mobile-first personal productivity application as an installable Progressive Web App.
+
+The application should combine three separate productivity tools:
+
+1. A customizable life-area activity counter
+2. A fully customizable Pomodoro timer
+3. An independent to-do list
+
+These three tools must remain separate from each other. Do not automatically connect Pomodoro sessions or to-do items to the activity counters.
+
+Core technical requirements
+
+Build the application as a static Progressive Web App that:
+
+* Works well on iPhone and mobile Safari
+* Can be installed through “Add to Home Screen”
+* Works offline after the first successful load
+* Requires no login or account
+* Requires no backend server
+* Requires no external database
+* Stores all information locally on the device
+* Uses IndexedDB for persistent application data
+* Uses localStorage only for simple preferences where appropriate
+* Includes a valid PWA manifest
+* Includes a service worker
+* Is deployable on GitHub Pages or Cloudflare Pages
+* Does not depend on Replit after deployment
+* Handles the GitHub Pages base path correctly
+* Does not show a 404 error when refreshed
+* Preserves data after closing and reopening the application
+
+Create export and import functionality so the user can save a JSON backup and restore it later.
+
+Visual design
+
+The application should use an extremely clean, premium, black-and-white design.
+
+Use:
+
+* A black background
+* White primary text
+* Light gray secondary text
+* Dark gray cards and borders where necessary
+* No colorful interface elements
+* No gradients
+* No unnecessary illustrations
+* Large, readable typography
+* Rounded but not overly rounded cards
+* Generous spacing
+* Subtle borders
+* Minimal icons
+* Smooth, subtle animations
+* Clear visual hierarchy
+* Large mobile-friendly tap targets
+
+The interface should feel like a premium personal operating system, not a typical colorful productivity app.
+
+The application should support iPhone safe areas and look polished when launched from the Home Screen.
+
+Main navigation
+
+Create four main navigation tabs:
+
+1. Dashboard
+2. Pomodoro
+3. To-Do
+4. Insights
+
+Settings should be accessible through a small settings icon in the top-right corner.
+
+The Dashboard should be the default opening screen.
+
+1. Dashboard: life-area activity counter
+
+Main concept
+
+The user divides their life into customizable major areas.
+
+Examples:
+
+* Money
+* Future
+* Business
+* Education
+
+Each major area contains multiple smaller activities.
+
+Example:
+
+Education:
+
+* Mathematics
+* School
+* Reading
+* German
+
+Business:
+
+* Product development
+* Marketing
+* Supplier communication
+* Planning
+
+During the day, the user can tap any smaller activity multiple times.
+
+Every normal tap must increase that activity’s daily count by exactly 1.
+
+Important:
+
+* One tap only means +1
+* Do not call one tap a session
+* Do not call one tap a minute
+* Do not assign any unit to the count
+* Do not measure time for these activities
+* Do not limit how many times an activity can be tapped
+* This is not a checkbox system
+* An activity must remain tappable after it has already been tapped
+* Do not automatically mark an activity as completed
+
+The purpose is simply to make the user’s attention measurable through repeated taps.
+
+Dashboard layout
+
+By default, display four equal-sized major-area cards in a 2×2 grid.
+
+The user must be able to change the number of major-area cards.
+
+Allow the user to:
+
+* Add a new major area
+* Rename a major area
+* Delete a major area
+* Reorder major areas
+* Choose how many major areas are shown
+* Use between 2 and 8 major areas
+* Return to the default four-area layout
+
+The layout should adapt automatically:
+
+* 2 areas: two large equal cards
+* 3 or 4 areas: balanced two-column grid
+* 5 or 6 areas: responsive compact grid
+* 7 or 8 areas: compact responsive grid with scrolling if required
+
+All cards should remain visually balanced and as equal in size as reasonably possible.
+
+Major-area card content
+
+Each major-area card should show:
+
+* The editable area name
+* The total count for that area today
+* A list of smaller activities
+* The current daily count beside each activity
+* A button to add another activity
+* A small menu for editing the area
+
+The user must be able to:
+
+* Add activities
+* Rename activities
+* Delete activities
+* Reorder activities
+* Move an activity to another major area
+
+Activity interaction
+
+Each activity should appear as a large, clean, tappable row or button.
+
+A normal tap:
+
+* Immediately increases the daily count by 1
+* Updates the activity count visually
+* Updates the major-area total
+* Updates the total daily count
+* Saves the change immediately
+* Provides subtle visual feedback
+* Optionally provides haptic feedback when enabled
+
+Include a safe way to correct accidental taps:
+
+* A small minus button, or
+* A clearly discoverable undo action
+
+The count must never go below zero.
+
+Do not make the minus control as visually prominent as the main +1 tap interaction.
+
+After each tap, show a very brief and subtle +1 animation without blocking further taps.
+
+The user should be able to tap quickly multiple times.
+
+Daily behavior
+
+All activity counts must be stored separately for each calendar date.
+
+At the start of a new calendar day:
+
+* The Dashboard should show new daily counts starting at zero
+* Previous days must remain saved
+* Categories and activity names must remain unchanged
+* The new day must not delete historical data
+
+Use the user’s local timezone when determining the current date.
+
+Dashboard summary
+
+At the top of the Dashboard, show:
+
+* Today’s date
+* Total number of taps today
+* The currently most active major area
+* A subtle percentage breakdown or progress distribution
+
+Do not use productivity scores that judge whether the user had a “good” or “bad” day.
+
+2. Pomodoro timer
+
+Create a completely separate Pomodoro section.
+
+Do not automatically add Pomodoro sessions to the Dashboard activity counters.
+
+Timer controls
+
+The Pomodoro timer must support:
+
+* Start
+* Pause
+* Resume
+* Reset
+* Skip current interval
+* Move to the next interval
+* Full-screen timer display
+* Clear indication of whether the current interval is work or break
+
+Fully customizable settings
+
+The user must be able to customize:
+
+* Work duration
+* Short-break duration
+* Long-break duration
+* Number of work intervals before a long break
+* Number of planned cycles
+* Whether the next interval starts automatically
+* Whether breaks start automatically
+* Whether work sessions start automatically
+* Sound notifications
+* Haptic feedback
+* Browser notifications where supported
+* Whether the screen should remain awake where supported
+
+Allow durations to be entered in minutes.
+
+Suggested defaults:
+
+* Work: 25 minutes
+* Short break: 5 minutes
+* Long break: 15 minutes
+* Long break after 4 work intervals
+
+Pomodoro history
+
+Track completed Pomodoro work intervals separately.
+
+Show:
+
+* Completed work intervals today
+* Total focused time today
+* Completed work intervals this week
+* Total focused time this week
+
+Pomodoro statistics must remain separate from the life-area counter statistics.
+
+Do not force the user to select a category or activity before starting the timer.
+
+Optionally allow the user to enter a simple session label, but this label must not affect the Dashboard counters.
+
+3. Independent to-do list
+
+Create a separate general to-do list.
+
+The to-do list must not automatically interact with:
+
+* Dashboard counters
+* Major areas
+* Pomodoro statistics
+
+To-do functionality
+
+The user must be able to:
+
+* Create a task
+* Edit a task
+* Delete a task
+* Mark a task as completed
+* Restore a completed task
+* Reorder tasks
+* Add an optional due date
+* Add an optional note
+* Add an optional priority
+* Create recurring tasks
+* Filter tasks
+
+Include these views:
+
+* Today
+* Upcoming
+* All
+* Completed
+
+Priority options:
+
+* No priority
+* Low
+* Medium
+* High
+
+Keep the visual design minimal. Do not use bright priority colors. Use monochrome symbols, typography or border styles instead.
+
+Recurring tasks
+
+Support:
+
+* Daily
+* Weekdays
+* Weekly
+* Monthly
+* Custom selected weekdays
+
+When a recurring task is completed, create the next occurrence without deleting the completed history.
+
+Quick task entry
+
+Provide a fast task-entry field at the top of the To-Do screen.
+
+The user should be able to:
+
+* Type a task
+* Press Enter or tap Add
+* Save it immediately
+
+Do not require the user to complete all optional details before saving.
+
+4. Insights and statistics
+
+Create a dedicated Insights section.
+
+The Insights section should focus primarily on the Dashboard activity counts, while also providing separate Pomodoro and to-do summaries.
+
+Never combine counts, minutes and completed tasks into one misleading total.
+
+Date filters
+
+Allow the user to view:
+
+* Today
+* Yesterday
+* Last 7 days
+* Last 30 days
+* Current week
+* Previous week
+* Current month
+* Previous month
+* Custom date range
+* A specific calendar date
+
+Life-area counter statistics
+
+Show:
+
+* Total count during the selected period
+* Count per major area
+* Count per individual activity
+* Percentage share of each major area
+* Most frequently tapped major area
+* Most frequently tapped individual activity
+* Average daily count
+* Most active day
+* Days with no recorded activity
+* Comparison with the previous equivalent period
+
+Charts
+
+Create clean monochrome charts, including:
+
+* A bar chart comparing major areas
+* A line chart showing total daily counts over time
+* A donut chart showing the percentage share of major areas
+* A ranked list of individual activities
+* A separate trend chart for each major area
+* A chart showing the most active days of the week
+
+Each major area should have its own detailed analytics page.
+
+The area-detail page should show:
+
+* Total count for that area
+* Daily trend
+* Weekly trend
+* Monthly trend
+* Highest-count day
+* Top activities within the area
+* Percentage contribution of each activity
+* Comparison with the previous period
+
+Use:
+
+* White chart lines
+* Gray supporting lines
+* Black or dark backgrounds
+* Clear labels
+* Minimal grid lines
+* Readable mobile tooltips
+
+Do not use colorful chart palettes.
+
+Daily history
+
+Add a calendar or chronological history view.
+
+The user should be able to select any previous date and see:
+
+* Total count for that date
+* Every major area
+* Total for each major area
+* Every activity and its count
+* The most active area
+* The most active individual activity
+* Completed Pomodoro work intervals
+* Total Pomodoro focused time
+* Completed to-do items for that date
+
+Keep the three systems visually separated within the daily history.
+
+Pomodoro insights
+
+Show separately:
+
+* Completed work intervals
+* Total focused minutes
+* Daily focus trend
+* Weekly focus trend
+* Average work intervals per active day
+
+To-do insights
+
+Show separately:
+
+* Tasks completed today
+* Tasks completed this week
+* Completion trend
+* Number of overdue tasks
+* Completed-task history
+
+Do not present these statistics as part of the life-area tap counts.
+
+5. Settings
+
+Create a clean Settings screen containing:
+
+Dashboard settings
+
+* Add or remove major areas
+* Reset to four default areas
+* Reorder major areas
+* Enable or disable haptic feedback
+* Enable or disable tap animations
+* Show or hide area totals
+* Show or hide overall daily total
+* Confirm before deleting an area
+* Reset today’s activity counts with confirmation
+
+Resetting today’s activity counts must not delete older history.
+
+Pomodoro settings
+
+* Work duration
+* Short-break duration
+* Long-break duration
+* Intervals before long break
+* Planned cycles
+* Auto-start preferences
+* Sound
+* Haptics
+* Notifications
+* Keep-screen-awake preference
+
+To-do settings
+
+* Default task view
+* Default priority
+* Show or hide completed tasks
+* Start of week preference
+* Recurring-task preferences
+
+Data settings
+
+* Export all application data as a JSON file
+* Import and restore data from a JSON file
+* Show the date and time of the most recent backup
+* Clear activity-counter data only
+* Clear Pomodoro data only
+* Clear to-do data only
+* Clear all application data
+
+Every destructive action must require clear confirmation.
+
+6. Default demonstration data
+
+On the first launch, provide editable example content.
+
+Default major areas:
+
+1. Money
+2. Future
+3. Business
+4. Education
+
+Example activities:
+
+Money:
+
+* Budget
+* Financial planning
+* Saving
+
+Future:
+
+* Long-term planning
+* Skill development
+* Research
+
+Business:
+
+* Product development
+* Marketing
+* Administration
+
+Education:
+
+* Mathematics
+* School
+* Reading
+* German
+
+Clearly allow the user to delete or rename all example content.
+
+Use realistic sample statistics only in a clearly labelled preview or demo mode. Do not mix fake statistics with the user’s real data.
+
+7. Important interaction rules
+
+Follow these rules carefully:
+
+* A Dashboard activity can be tapped unlimited times
+* Every normal tap adds exactly 1
+* A count has no unit
+* Do not describe a count as minutes, sessions or completed tasks
+* Dashboard activities are not checkboxes
+* The Dashboard does not measure time
+* The Pomodoro timer is separate
+* The to-do list is separate
+* Completing a to-do item must not increase a Dashboard counter
+* Completing a Pomodoro interval must not increase a Dashboard counter
+* Tapping a Dashboard activity must not create a to-do item
+* Tapping a Dashboard activity must not start the timer
+* All daily data must remain available in history
+* All important changes must save immediately
+* The application must continue working offline
+
+8. User experience priorities
+
+Prioritize these goals:
+
+1. The user can open the app and record an activity with one tap
+2. Tapping feels fast and satisfying
+3. The Dashboard remains understandable even with many activities
+4. Editing categories does not interfere with everyday tracking
+5. Historical statistics are easy to understand
+6. The application remains visually minimal
+7. The timer is reliable
+8. The to-do list is quick to use
+9. The app feels like one cohesive product despite having three separate tools
+
+Use bottom-sheet menus or modal dialogs for editing so the main screens stay clean.
+
+Do not place edit and delete controls everywhere permanently. Show them through a small menu or an edit mode.
+
+9. Reliability requirements
+
+Make sure:
+
+* Rapid repeated taps are all counted correctly
+* Accidental double rendering does not create additional counts
+* Counts are not lost after refreshing
+* Changing category names does not delete historical data
+* Deleting a category asks what should happen to its historical data
+* Historical records retain the name used at that time where possible
+* Date changes are handled correctly
+* The timer continues accurately if the app is temporarily placed in the background
+* Pomodoro timing uses timestamps rather than relying only on a continuously running interval
+* Imported backup files are validated before replacing existing data
+* The application handles empty states gracefully
+* All screens work at common iPhone sizes
+
+10. Development process
+
+First create the complete application structure and data model.
+
+Then implement the features in this order:
+
+1. Offline local storage
+2. Customizable Dashboard areas and activities
+3. Reliable repeated-tap counting
+4. Daily history
+5. Life-area statistics and charts
+6. Pomodoro timer
+7. Independent to-do list
+8. Settings
+9. JSON export and import
+10. PWA installation and GitHub Pages configuration
+11. Final responsive design polish
+
+Do not create placeholder buttons that have no functionality.
+
+Test all major flows before considering the first version complete.
+
+11. Acceptance criteria
+
+The first version is successful only if all of these work:
+
+* I can rename the four default life areas
+* I can add and remove life areas
+* I can use between 2 and 8 areas
+* I can add multiple activities to each area
+* I can tap the same activity repeatedly
+* Every tap increases its count by exactly 1
+* I can undo an accidental tap
+* Counts reset visually for a new day
+* Previous days remain accessible
+* I can see graphs for each major area
+* I can compare different dates and periods
+* I can configure every important Pomodoro duration
+* The Pomodoro timer works independently
+* I can create, complete and manage independent to-do items
+* The to-do list does not affect Dashboard counts
+* The app works offline
+* The app can be installed on an iPhone Home Screen
+* The app can be deployed as a static application on GitHub Pages
+* My data survives closing and reopening the app
+* I can export and restore a complete JSON backup
+
+Generate a functional, polished first version rather than only a visual prototype.

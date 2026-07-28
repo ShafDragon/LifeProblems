@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Productivity PWA"
+version = "1.0.0"
+id = "artifacts/productivity-pwa"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24028
+
+[services.development]
+run = "pnpm --filter @workspace/productivity-pwa run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/productivity-pwa", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/productivity-pwa/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24028"
+BASE_PATH = "/"
