@@ -43,7 +43,7 @@ export async function updateLifeArea(id: string, name: string) {
 export async function deleteLifeArea(id: string) {
   const db = await getDB();
   await db.delete('lifeAreas', id);
-  // Also delete associated activities
+  // Also delete associated activities (but preserve tap records for history)
   const activities = await db.getAllFromIndex('activities', 'by-area', id);
   for (const act of activities) {
     await db.delete('activities', act.id);
@@ -63,6 +63,60 @@ export async function addActivity(areaId: string, name: string) {
     order,
     createdAt: Date.now()
   });
+  triggerDbUpdate();
+}
+
+export async function updateActivity(id: string, name: string) {
+  const db = await getDB();
+  const activity = await db.get('activities', id);
+  if (activity) {
+    // Rename does NOT delete or reset historical tap records
+    await db.put('activities', { ...activity, name });
+    triggerDbUpdate();
+  }
+}
+
+export async function deleteActivity(id: string, preserveHistory: boolean) {
+  const db = await getDB();
+  await db.delete('activities', id);
+  if (!preserveHistory) {
+    // Also delete all tap records for this activity
+    const records = await db.getAllFromIndex('tapRecords', 'by-activity', id);
+    for (const record of records) {
+      await db.delete('tapRecords', record.id);
+    }
+  }
+  triggerDbUpdate();
+}
+
+export async function moveActivity(id: string, newAreaId: string) {
+  const db = await getDB();
+  const activity = await db.get('activities', id);
+  if (!activity) return;
+
+  // Place at end of destination area
+  const destActivities = await db.getAllFromIndex('activities', 'by-area', newAreaId);
+  const newOrder = destActivities.length > 0 ? Math.max(...destActivities.map(a => a.order)) + 1 : 0;
+
+  await db.put('activities', { ...activity, areaId: newAreaId, order: newOrder });
+
+  // Update areaId on tap records so area-level stats stay correct
+  const records = await db.getAllFromIndex('tapRecords', 'by-activity', id);
+  for (const record of records) {
+    await db.put('tapRecords', { ...record, areaId: newAreaId });
+  }
+
+  triggerDbUpdate();
+}
+
+export async function reorderActivities(updates: { id: string; order: number }[]) {
+  const db = await getDB();
+  for (const { id, order } of updates) {
+    const activity = await db.get('activities', id);
+    if (activity) {
+      await db.put('activities', { ...activity, order });
+    }
+  }
   triggerDbUpdate();
 }
 

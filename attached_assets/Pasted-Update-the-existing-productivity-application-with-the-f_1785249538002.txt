@@ -1,0 +1,148 @@
+Update the existing productivity application with the following changes. Preserve all current functionality and user data.
+
+1. Activity editing and deletion
+
+Every smaller activity inside every major life-area group must be fully manageable.
+
+For each activity, the user must be able to:
+
+* Rename it
+* Edit it
+* Delete it
+* Move it to another major group
+* Reorder it within its current group
+
+Do not only provide an “Add activity” function.
+
+Add a small context menu or edit mode for each activity. Keep these controls visually subtle so the normal one-tap counter interface remains clean.
+
+Deleting an activity must require confirmation.
+
+When deleting an activity, ask the user to choose between:
+
+* Delete the activity but preserve its historical statistics
+* Delete the activity together with all of its historical data
+
+Renaming an activity must not delete or reset its previous statistics.
+
+2. Activity reordering
+
+Allow activities inside each major group to be rearranged after they have been created.
+
+Implement one of these mobile-friendly solutions:
+
+* Drag-and-drop reordering using a visible drag handle in edit mode
+* Move up and move down controls as a reliable fallback
+
+The new order must:
+
+* Save immediately
+* Remain the same after closing and reopening the app
+* Remain the same after refreshing the page
+* Work correctly on iPhone touchscreens
+
+Also preserve the existing ability to reorder the major life-area groups themselves.
+
+3. Fix long activity titles and hidden minus buttons
+
+Currently, when an activity title is too long, the minus button beside it can move outside the visible area or become inaccessible.
+
+Fix the activity-row layout permanently.
+
+Requirements:
+
+* The minus button must always remain visible and tappable
+* The activity count must always remain visible
+* Editing controls must remain accessible
+* A long activity title must never push controls outside the card
+* The row must never overflow horizontally
+* There must be no horizontal scrolling inside an activity card
+
+Use a layout where:
+
+* The title container is flexible and has min-width: 0
+* The action and counter container has a fixed or non-shrinking width
+* The minus button uses flex-shrink: 0
+* The count uses flex-shrink: 0
+* The main tap area still remains large
+
+For longer titles, use either:
+
+* A maximum of two lines with line clamping, or
+* A single line with an ellipsis
+
+Prefer two-line wrapping if it still keeps the card clean.
+
+The full title should remain accessible through one of these methods:
+
+* Display it completely in the editing screen
+* Show it in a details modal
+* Show it after a long press
+
+Do not reduce the minus button to an impractically small size.
+
+Ensure the layout works on narrow iPhone screens and with the maximum supported number of major groups.
+
+4. Completed to-do visibility
+
+Completed to-do items must not always disappear immediately.
+
+Add a setting and an accessible control that allows the user to choose whether completed tasks remain visible.
+
+Create a toggle:
+
+“Show completed tasks”
+
+When enabled:
+
+* Completed tasks remain visible
+* Completed tasks appear visually different from active tasks
+* Use a strikethrough, reduced opacity or another monochrome treatment
+* The completion date and time remain stored
+* The user can restore a completed task by marking it incomplete
+* Completed tasks remain visible after refreshing or reopening the app
+* Completed recurring tasks remain recorded in history
+
+When disabled:
+
+* Completed tasks are hidden from the active task list
+* They are not deleted
+* They remain available in the dedicated Completed view
+* They remain included in historical statistics
+
+Add a separate collapsible “Completed” section at the bottom of the Today and All task views when completed-task visibility is enabled.
+
+Show the number of completed tasks in the section heading, for example:
+
+“Completed (4)”
+
+The user should also be able to:
+
+* Expand or collapse the completed section
+* Restore a completed task
+* Edit a completed task
+* Delete a completed task manually
+
+Do not automatically delete completed tasks.
+
+Persist the “Show completed tasks” preference locally.
+
+5. Verification
+
+After implementing these updates, test that:
+
+* Every smaller activity can be renamed
+* Every smaller activity can be deleted
+* Every smaller activity can be reordered
+* Reordering works with touch controls
+* Reordering persists after reopening the app
+* Historical statistics are not accidentally lost after renaming
+* Long activity titles do not hide the minus button
+* The minus button remains visible on small iPhone screens
+* The counter remains visible beside long titles
+* Completed to-do items can remain visible
+* Completed to-do items can be hidden without being deleted
+* Completed tasks can be restored
+* The completed-task preference persists after reopening the app
+
+Do not replace the existing application or rebuild it from scratch. Modify the existing implementation while preserving all current stored data and features.
